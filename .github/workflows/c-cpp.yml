@@ -1,4 +1,4 @@
-name: Pokemon Ash Horizon - Windows 32-bit Build
+name: Pokemon My Horizons - Windows 32-bit Build
 
 on:
   push:
@@ -131,7 +131,7 @@ jobs:
           IMG_LIB_DIR="$(dirname "$IMG_IMPORT_LIB")"
 
           g++ --version
-          g++ -std=c++17 -O2 -Wall -Wextra -DASH_HORIZON_PRIVATE_BUILD -static-libgcc -static-libstdc++ src/main.cpp -o PokemonAshHorizon.exe -I"$SDL_INCLUDE_DIR" -I"$IMG_INCLUDE_DIR" -L"$SDL_LIB_DIR" -L"$IMG_LIB_DIR" -lSDL3_image -lSDL3
+          g++ -std=c++17 -O2 -Wall -Wextra -DASH_HORIZON_PRIVATE_BUILD -static-libgcc -static-libstdc++ src/main.cpp -o PokemonMyHorizons.exe -I"$SDL_INCLUDE_DIR" -I"$IMG_INCLUDE_DIR" -L"$SDL_LIB_DIR" -L"$IMG_LIB_DIR" -lSDL3_image -lSDL3
 
           cp "$SDL_DLL" ./SDL3.dll
           cp "$IMG_DLL" ./SDL3_image.dll
@@ -139,16 +139,16 @@ jobs:
       - name: Verify executable is 32-bit
         run: |
           set -euxo pipefail
-          objdump -f PokemonAshHorizon.exe
-          objdump -f PokemonAshHorizon.exe | grep -q "pei-i386"
-          file PokemonAshHorizon.exe
+          objdump -f PokemonMyHorizons.exe
+          objdump -f PokemonMyHorizons.exe | grep -q "pei-i386"
+          file PokemonMyHorizons.exe
 
       - name: Upload Windows x86 build
         uses: actions/upload-artifact@v4
         with:
-          name: Pokemon-Ash-Horizon-Windows-x86
+          name: Pokemon-My-Horizons-Windows-x86
           path: |
-            PokemonAshHorizon.exe
+            PokemonMyHorizons.exe
             SDL3.dll
             SDL3_image.dll
           if-no-files-found: error
